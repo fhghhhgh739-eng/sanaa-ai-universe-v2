@@ -9,7 +9,7 @@ export default async function handler(req,res){
  try{
   const r=await fetch(base+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({model,messages:[{role:'system',content:'أنت مساعد صناعة محتوى عربي لقنوات يوتيوب وتيك توك. أجب بالعربية البسيطة.'},{role:'user',content:`النوع: ${type||'ideas'}\nالطلب: ${prompt}`}]})});
   const d=await r.json();
-  if(!r.ok) return res.status(r.status).json({error:d.error?.message||'AI error'});
+  if(!r.ok) return res.status(r.status).json({error:(d.error?.message||JSON.stringify(d).slice(0,300))+' model='+model});
   return res.status(200).json({text:d.choices?.[0]?.message?.content||''});
  }catch(e){return res.status(500).json({error:String(e)})}
 }
