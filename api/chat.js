@@ -4,7 +4,7 @@ export default async function handler(req,res){
  if(!key) return res.status(501).json({error:'AI_API_KEY not set in Vercel Environment Variables'});
  const {prompt,type}=req.body||{};
  if(!prompt) return res.status(400).json({error:'prompt required'});
- const base=(process.env.AI_BASE_URL||'https://api.openai.com/v1').replace(/\/$/,'');
+ let base=(process.env.AI_BASE_URL||'https://api.openai.com/v1').trim(); const m=base.match(/\((https?:\/\/[^)]+)\)/); if(m)base=m[1]; base=base.replace(/[\[\]]/g,'').replace(/\/$/,'');
  const model=process.env.AI_MODEL||'gpt-4o-mini';
  try{
   const r=await fetch(base+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({model,messages:[{role:'system',content:'أنت مساعد صناعة محتوى عربي لقنوات يوتيوب وتيك توك. أجب بالعربية البسيطة.'},{role:'user',content:`النوع: ${type||'ideas'}\nالطلب: ${prompt}`}]})});
