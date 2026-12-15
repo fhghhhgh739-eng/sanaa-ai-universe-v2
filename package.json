@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "skills:install:all": "npx skills add vercel-labs/agent-skills --all --gitignore -y",
+    "skills:list": "npx skills list",
+    "skills:update": "npx skills update"
   },
   "devDependencies": {
     "vite": "^6.0.0"
