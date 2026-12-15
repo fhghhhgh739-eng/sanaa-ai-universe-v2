@@ -40,3 +40,5 @@ npm run build
 تنبيه: هذه المهارات تعليمات لوكلاء البرمجة وليست ميزات جاهزة لزوار الموقع؛ كل أداة ظاهرة في الموقع تحتاج إلى برمجة وربط API/Backend منفصل.
 
 AI connected via Vercel env AI_API_KEY.
+
+AI base url configured.
