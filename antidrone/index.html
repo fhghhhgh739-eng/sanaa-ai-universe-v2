@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08111d"><meta name="description" content="Sanaa Anti-Drone AI — safe mobile visual monitoring">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<title>Sanaa Anti-Drone AI V3</title>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="logo">S</div><div><b>SANAA <span>ANTI-DRONE AI</span></b><small data-t="subtitle">منصة الرصد والحماية الذكية</small></div></div><div class="head"><span class="live-dot" data-t="local">محلي</span><button id="lang" class="small">EN</button></div></header>
+<main>
+<section class="intro"><div><div class="eyebrow">MOBILE COMMAND · V3</div><h1 data-t="title">مركز المراقبة الذكي</h1><p data-t="desc">رصد بصري وتنبيهات محلية من هاتفك.</p></div><div class="emblem">⬡</div></section>
+<div class="safety"><b data-t="safeTitle">نسخة مراقبة آمنة</b><span data-t="safeText">هذه النسخة ترصد تغيرات الصورة فقط. لا تؤكد وجود درون ولا تتدخل في اتصالات أو أنظمة أي طائرة.</span></div>
+<section class="stats"><div><small data-t="cam">الكاميرا</small><b id="camState">متوقفة</b></div><div><small data-t="alerts">تنبيهات الحركة</small><b id="count">0</b></div><div><small data-t="monitor">الرصد</small><b id="monitorState">غير نشط</b></div></section>
+<section class="panel">
+ <div class="panelhead"><div><div class="eyebrow">01 / VISUAL SENSOR</div><h2 data-t="cameraTitle">الكاميرا المباشرة</h2></div><span class="chip" id="cameraChip" data-t="waiting">في الانتظار</span></div>
+ <div class="view"><video id="video" autoplay muted playsinline></video><div id="placeholder"><span>▣</span><b data-t="cameraReady">الكاميرا جاهزة</b><small data-t="cameraHelp">اضغط تشغيل الكاميرا واسمح بالوصول.</small></div><label id="liveLabel">● LIVE</label></div>
+ <div class="buttons"><button id="start" class="primary" data-t="start">تشغيل الكاميرا</button><button id="detect" disabled data-t="detect">بدء رصد الحركة</button><button id="stop" class="danger" disabled data-t="stop">إيقاف</button></div>
+ <div class="setting"><label for="sensitivity" data-t="sensitivity">حساسية رصد الحركة</label><output id="sensValue">متوسطة</output><input id="sensitivity" type="range" min="12" max="65" value="28"></div>
+ <small class="hint" data-t="privacy">معالجة الفيديو محلياً داخل المتصفح، ولا يتم رفعه إلى خادم.</small>
+</section>
+<section class="panel">
+ <div class="panelhead"><div><div class="eyebrow">02 / LOCATION</div><h2 data-t="locationTitle">الموقع الجغرافي</h2></div><span class="chip neutral" data-t="optional">اختياري</span></div>
+ <p class="hint" data-t="locationExplain">لا يُطلب الموقع إلا عند ضغطك على الزر. يمكنك فتح الإحداثيات في تطبيق الخرائط.</p>
+ <div class="loc"><div><b id="coords" data-t="notShared">لم تتم مشاركة الموقع</b><small id="accuracy"></small></div><button id="getLocation" class="secondary" data-t="getLocation">تحديد موقعي</button></div>
+ <a id="mapLink" class="maplink" target="_blank" rel="noopener" hidden data-t="openMap">فتح في الخرائط ↗</a>
+</section>
+<section class="panel">
+ <div class="panelhead"><div><div class="eyebrow">03 / EVENT CENTER</div><h2 data-t="eventTitle">سجل الأحداث</h2></div><div class="inline"><button id="export" class="textbtn" data-t="export">تصدير CSV</button><button id="clear" class="textbtn" data-t="clear">مسح</button></div></div>
+ <div id="events" class="events"><div class="empty" data-t="empty">لا توجد أحداث حتى الآن.</div></div>
+</section>
+<section class="panel">
+ <div class="panelhead"><div><div class="eyebrow">04 / DEVICE STATUS</div><h2 data-t="system">حالة المنظومة</h2></div></div>
+ <div class="status"><span data-t="app">التطبيق</span><b class="ok" data-t="ready">جاهز</b></div>
+ <div class="status"><span data-t="motion">رصد تغيرات الصورة</span><b id="motionStatus" class="muted" data-t="inactive">غير نشط</b></div>
+ <div class="status"><span data-t="ai">نموذج تعرف درونات مدرّب</span><b class="warn" data-t="notIncluded">غير مضاف</b></div>
+ <div class="status"><span data-t="radar">رادار / مستشعرات خارجية</span><b class="warn" data-t="notConnected">غير متصلة</b></div>
+ <div class="status"><span data-t="counter">التشويش أو التعطيل</span><b class="blocked" data-t="notProvided">غير متوفر</b></div>
+</section>
+<section class="panel install"><div><div class="eyebrow">05 / APP</div><h2 data-t="installTitle">تثبيت على الهاتف</h2><p data-t="installText">بعد رفع الموقع إلى استضافة HTTPS، يمكنك إضافته إلى الشاشة الرئيسية كتطبيق ويب.</p></div><button id="install" class="secondary" hidden data-t="install">تثبيت التطبيق</button></section>
+<footer>SANAA AI · V3 · <span data-t="footer">نموذج أولي للرصد البصري الآمن</span></footer>
+</main>
+<script src="app.js"></script>
+</body></html>
