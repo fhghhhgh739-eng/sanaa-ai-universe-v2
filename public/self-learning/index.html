@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><link rel="manifest" href="manifest.webmanifest">
+<title>SANAA AI — مركز المراقبة</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><div class="eyebrow">SANAA DEFENSIVE INTELLIGENCE</div><h1>SANAA AI <span>V4</span></h1><p>مركز الرؤية والتعلّم والتحليل الآمن</p></div><button id="langBtn" class="ghost">English</button></header>
+<main>
+<section class="statusbar"><div><b class="dot"></b> النظام المحلي جاهز</div><div id="clock">—</div><div>معالجة على الجهاز</div></section>
+<section class="grid">
+<article class="panel wide">
+<div class="panelhead"><h2>الرؤية المباشرة</h2><span class="tag">كاميرا اختيارية</span></div>
+<div class="videoWrap"><video id="video" autoplay muted playsinline></video><canvas id="overlay"></canvas><div id="placeholder">اسمح للكاميرا لبدء مراقبة المشهد</div></div>
+<div class="actions"><button id="startCamera">تشغيل الكاميرا</button><button id="stopCamera" class="secondary" disabled>إيقاف</button><button id="snapshot" class="secondary" disabled>تسجيل ملاحظة</button></div>
+<p class="hint">هذه النسخة ترصد تغيّر الصورة محلياً فقط. لا تدّعي تحديد الدرونات ولا تتضمن نموذج كشف مدرّباً.</p>
+</article>
+<article class="panel">
+<h2>تحليل المشهد</h2><div class="metric"><strong id="motionScore">0%</strong><span>تغيّر بصري تقريبي</span></div>
+<div class="meter"><i id="meterFill"></i></div>
+<div class="smallgrid"><div><b id="eventCount">0</b><span>ملاحظات</span></div><div><b>محلي</b><span>مكان المعالجة</span></div></div>
+</article>
+<article class="panel">
+<h2>مختبر التعلّم</h2><p>راجع الملاحظات وصنّفها يدوياً لتحسين مجموعة البيانات.</p>
+<label for="labelSelect">تصنيف الملاحظة التالية</label>
+<select id="labelSelect"><option value="drone">جسم يشبه درون (غير مؤكد)</option><option value="bird">طائر</option><option value="aircraft">طائرة</option><option value="other">جسم آخر</option><option value="uncertain">غير واضح</option></select>
+<button id="labelLatest" class="secondary">حفظ التصنيف</button>
+<button id="exportData" class="secondary">تصدير بيانات التعلّم JSON</button>
+<div class="hint">التصنيفات لا تعيد تدريب نموذج تلقائياً؛ تُحفظ كملاحظات مراجعة لتدريب مضبوط لاحقاً.</div>
+</article>
+<article class="panel">
+<h2>مستوى التنبيه</h2><div class="metric"><strong id="risk">غير محدد</strong><span>لا يوجد تقييم تهديد آلي</span></div>
+<p class="hint">لا تعتمد على التطبيق لاتخاذ قرارات أمنية أو طارئة. تحقق بشرياً واستعن بالجهات المختصة عند الحاجة.</p>
+</article>
+<article class="panel wide">
+<div class="panelhead"><h2>سجل الأحداث</h2><button id="clearLog" class="ghost">مسح السجل</button></div>
+<div id="log" class="log"><div class="empty">لا توجد أحداث بعد.</div></div>
+</article>
+</section>
+<footer>SANAA AI V4 • نموذج أولي آمن • لا تشويش، لا اختراق، لا تحكم بالدرونات، ولا تعطيل قسري.</footer>
+</main><script src="app.js"></script>
+</body></html>
