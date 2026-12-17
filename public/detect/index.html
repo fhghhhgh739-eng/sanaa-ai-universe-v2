@@ -1,0 +1,21 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SANAA AI — كشف الأجسام الحقيقي</title>
+<style>body{margin:0;background:#08111d;color:#eaf3fc;font-family:system-ui}main{max-width:900px;margin:auto;padding:16px}video,canvas{width:100%;border-radius:16px;background:#000}.wrap{position:relative}canvas{position:absolute;inset:0;height:100%}button{background:#58d8e8;border:0;padding:14px 20px;border-radius:12px;font-weight:700;font-size:16px}#log{white-space:pre-wrap;background:#0e1c2e;padding:12px;border-radius:12px;min-height:60px}</style>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3"></script></head>
+<body><main><h1>◎ كشف الأجسام الحقيقي</h1>
+<p>نموذج COCO-SSD حقيقي يعمل على هاتفك: يرسم صندوقاً حول الأجسام مع نسبة الثقة. يكشف الطيور والطائرات والأشخاص وغيرها. ليس نموذج درونات متخصصاً بعد — الدرون قد يظهر كطائر أو طائرة، وهذه خطوة حقيقية قابلة للقياس قبل تدريب نموذج الدرونات.</p>
+<button id="start">تشغيل الكاميرا والكشف</button>
+<div class="wrap"><video id="v" autoplay playsinline muted></video><canvas id="c"></canvas></div>
+<div id="log">بانتظار التشغيل…</div></main>
+<script>
+const v=document.getElementById('v'),c=document.getElementById('c'),log=document.getElementById('log');let model;
+document.getElementById('start').onclick=async()=>{
+ log.textContent='جارٍ تحميل النموذج…'; model=await cocoSsd.load();
+ const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}); v.srcObject=s;
+ await v.play(); c.width=v.videoWidth; c.height=v.videoHeight; log.textContent='الكشف يعمل الآن';
+ const loop=async()=>{ const preds=await model.detect(v); const x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height);
+  x.lineWidth=4; x.font='28px system-ui';
+  preds.forEach(p=>{const[a,b,w,h]=p.bbox; x.strokeStyle='#58d8e8'; x.strokeRect(a,b,w,h); x.fillStyle='#58d8e8'; x.fillText(p.class+' '+Math.round(p.score*100)+'%',a,Math.max(28,b-6));});
+  log.textContent=preds.length?preds.map(p=>p.class+' '+Math.round(p.score*100)+'%').join('\n'):'لا أجسام مكتشفة الآن';
+  requestAnimationFrame(loop);}; loop();};
+</script></body></html>
