@@ -10,6 +10,8 @@ from .models import Knowledge, LearningRun, ImprovementProposal
 from .schemas import ChatRequest, MemoryCreate, ProposalCreate
 from .ai import answer
 from .learning import run_learning
+from .schemas import EditorPlanRequest, EditorFeedbackRequest
+from .editor import build_edit_plan
 
 scheduler = BackgroundScheduler(timezone="UTC")
 
@@ -71,3 +73,19 @@ def propose_improvement(payload: ProposalCreate, db: Session = Depends(get_db)):
 def list_improvements(db: Session = Depends(get_db)):
     rows = db.scalars(select(ImprovementProposal).order_by(ImprovementProposal.created_at.desc()).limit(50)).all()
     return [{"id": x.id, "title": x.title, "rationale": x.rationale, "test_plan": x.test_plan, "status": x.status, "approved_by_owner": x.approved_by_owner} for x in rows]
+
+
+@app.post("/api/editor/plan")
+def editor_plan(payload: EditorPlanRequest):
+    """Create an editable first-pass edit decision list from project metadata."""
+    return build_edit_plan(payload)
+
+
+@app.post("/api/editor/feedback")
+def editor_feedback(payload: EditorFeedbackRequest, db: Session = Depends(get_db)):
+    item = Knowledge(title=f"Editing feedback: {payload.project_name}",
+                     content=payload.feedback, category=f"editing_feedback:{payload.preferred_style}",
+                     verification_status="needs_review")
+    db.add(item); db.commit(); db.refresh(item)
+    return {"id": item.id, "status": "saved_for_future_reference",
+            "message": "Feedback saved as reference. It does not retrain model weights."}

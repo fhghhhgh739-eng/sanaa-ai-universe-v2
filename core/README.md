@@ -88,3 +88,12 @@ Allowed future automation: run evaluations, create isolated candidate branches, 
 ## Current verification
 
 The Python modules can be syntax-checked with `python -m compileall backend/app`. API tests are in `backend/tests`. Frontend dependency installation and production build must be run in an environment with Node.js and network/package access. A successful ZIP creation does not mean the app has been deployed or externally connected.
+
+## SANAA AI Editor Brain (initial module)
+
+The workspace now includes an initial editing-planner module:
+- `POST /api/editor/plan` creates an editable first-pass cut list (EDL-style JSON) from project duration, platform, style, and music BPM.
+- `POST /api/editor/feedback` stores owner feedback in the knowledge database for future reference.
+- The frontend includes a dedicated editing studio and JSON plan export.
+
+Important limits: this first module does not upload, decode, visually inspect, render, or export a finished video. Its cut list is generated from supplied metadata, not from computer-vision analysis. Feedback is stored as reference data; it does not fine-tune or retrain model weights. Actual video understanding and rendering require a secure upload pipeline, media probing, frame/audio analysis, and an FFmpeg rendering worker.
