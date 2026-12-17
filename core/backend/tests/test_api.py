@@ -20,3 +20,19 @@ def test_improvement_is_only_proposed():
     assert r.status_code == 200
     assert r.json()['status'] == 'proposed'
     assert 'No code was changed' in r.json()['message']
+
+
+def test_editor_render_command_has_no_shell_and_sets_vertical_dimensions(tmp_path):
+    from app.editor_render import render_command
+    cmd = render_command(tmp_path / "in.mp4", tmp_path / "out.mp4", "9:16", 30)
+    assert cmd[0] == "ffmpeg"
+    assert "1080:1920" in cmd[cmd.index("-vf") + 1]
+    assert "-y" in cmd
+    assert not any(";" in item or "&&" in item for item in cmd)
+
+
+def test_editor_render_rejects_invalid_aspect(tmp_path):
+    from app.editor_render import render_command, RenderError
+    import pytest
+    with pytest.raises(RenderError):
+        render_command(tmp_path / "in.mp4", tmp_path / "out.mp4", "4:3", 10)

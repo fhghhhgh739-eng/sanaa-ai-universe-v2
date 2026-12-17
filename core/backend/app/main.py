@@ -1,7 +1,13 @@
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, Depends, HTTPException
+from fastapi import FastAPI, Depends, HTTPException, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
+from fastapi.responses import FileResponse
+from starlette.background import BackgroundTask
+from pathlib import Path
+import tempfile
+import uuid
+import shutil
 from sqlalchemy import select
 from apscheduler.schedulers.background import BackgroundScheduler
 from .config import settings
@@ -12,6 +18,8 @@ from .ai import answer
 from .learning import run_learning
 from .schemas import EditorPlanRequest, EditorFeedbackRequest
 from .editor import build_edit_plan
+from .editor_render import render_video, RenderError, MAX_UPLOAD_BYTES, ALLOWED_SUFFIXES, ffmpeg_available
+from .evolution import evaluate_project
 
 scheduler = BackgroundScheduler(timezone="UTC")
 
@@ -28,7 +36,7 @@ async def lifespan(app: FastAPI):
     yield
     if scheduler.running: scheduler.shutdown(wait=False)
 
-app = FastAPI(title="SANAA AI CORE", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="SANAA AI CORE", version="0.4.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=[x.strip() for x in settings.cors_origins.split(",")], allow_credentials=True, allow_methods=["GET", "POST"], allow_headers=["*"])
 
 @app.get("/health")
@@ -89,3 +97,57 @@ def editor_feedback(payload: EditorFeedbackRequest, db: Session = Depends(get_db
     db.add(item); db.commit(); db.refresh(item)
     return {"id": item.id, "status": "saved_for_future_reference",
             "message": "Feedback saved as reference. It does not retrain model weights."}
+
+
+@app.get("/api/editor/capabilities")
+def editor_capabilities():
+    return {"ffmpeg_available": ffmpeg_available(), "max_upload_bytes": MAX_UPLOAD_BYTES,
+            "accepted_extensions": sorted(ALLOWED_SUFFIXES), "max_render_seconds": 600,
+            "outputs": ["9:16", "16:9"]}
+
+@app.post("/api/editor/render")
+async def editor_render(file: UploadFile = File(...), aspect_ratio: str = Form("9:16")):
+    """Render one uploaded clip to a normalized MP4. This is not multi-clip AI editing."""
+    suffix = Path(file.filename or "video.mp4").suffix.lower()
+    if suffix not in ALLOWED_SUFFIXES:
+        raise HTTPException(status_code=415, detail="صيغة الفيديو غير مدعومة.")
+    if aspect_ratio not in {"9:16", "16:9"}:
+        raise HTTPException(status_code=422, detail="اختر 9:16 أو 16:9.")
+    if not ffmpeg_available():
+        raise HTTPException(status_code=503, detail="محرك FFmpeg غير مثبت على الخادم.")
+    workdir = Path(tempfile.mkdtemp(prefix="sanaa-render-"))
+    source = workdir / f"source{suffix}"
+    target = workdir / "sanaa-export.mp4"
+    size = 0
+    try:
+        with source.open("wb") as out:
+            while chunk := await file.read(1024 * 1024):
+                size += len(chunk)
+                if size > MAX_UPLOAD_BYTES:
+                    raise HTTPException(status_code=413, detail="الحد الأقصى لحجم الفيديو 250 ميغابايت.")
+                out.write(chunk)
+        if size == 0:
+            raise HTTPException(status_code=400, detail="الملف فارغ.")
+        try:
+            meta = render_video(source, target, aspect_ratio)
+        except RenderError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        return FileResponse(target, media_type="video/mp4", filename="sanaa-ai-export.mp4",
+                            headers={"X-SANAA-Render": "completed", "X-SANAA-Resolution": meta["resolution"]},
+                            background=BackgroundTask(shutil.rmtree, workdir, ignore_errors=True))
+    except Exception:
+        shutil.rmtree(workdir, ignore_errors=True)
+        raise
+    finally:
+        await file.close()
+
+
+@app.get("/api/evolution/status")
+def evolution_status():
+    """Read-only project evaluation; it never modifies or deploys code."""
+    return evaluate_project()
+
+@app.post("/api/evolution/run")
+def evolution_run():
+    """Run one safe evaluation cycle and return actionable recommendations."""
+    return evaluate_project()
