@@ -1,0 +1,14 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SANAA AI — الوكلاء</title>
+<style>body{margin:0;background:#08111d;color:#eaf3fc;font-family:system-ui}main{max-width:900px;margin:auto;padding:16px}textarea,select{width:100%;padding:12px;border-radius:12px;border:1px solid #244;background:#0e1c2e;color:#fff;box-sizing:border-box;margin:6px 0}button{background:#58d8e8;border:0;padding:13px 18px;border-radius:12px;font-weight:700}.card{background:#0e1c2e;padding:14px;border-radius:14px;margin:10px 0;white-space:pre-wrap}</style></head>
+<body><main><h1>🤖 وكلاء SANAA</h1><p>اختر وكيلاً متخصصاً واسأله. كل إجابة تُحفظ في سجل التقييم على جهازك.</p>
+<select id="agent"><option value="أنت وكيل بحث: قارن المصادر واذكر ما يحتاج تحققاً">وكيل البحث</option><option value="أنت وكيل برمجة: اكتب كوداً نظيفاً مع شرح واختبار">وكيل البرمجة</option><option value="أنت وكيل علوم: اشرح الرياضيات والعلوم بأمثلة">وكيل العلوم</option><option value="أنت وكيل أمن دفاعي: افحص المخاطر واقترح حماية فقط">وكيل الأمن</option><option value="أنت وكيل محتوى: عناوين وسكربتات وهاشتاغات">وكيل المحتوى</option></select>
+<textarea id="q" rows="3" placeholder="اكتب مهمتك…"></textarea><button id="ask">نفّذ المهمة</button>
+<div id="out"></div><h2>سجل التقييم</h2><div id="log"></div></main>
+<script>const $=id=>document.getElementById(id);
+const load=()=>JSON.parse(localStorage.getItem('sanaa_agents')||'[]');
+function render(){$('log').innerHTML=load().map(x=>`<div class="card"><b>${x.agent}</b> · ${x.date}\n${x.q}\n${x.a}</div>`).join('')||'<div class="card">لا مهام بعد.</div>'}render();
+$('ask').onclick=async()=>{const q=$('q').value.trim();if(!q)return;$('out').innerHTML='<div class="card">الوكيل يعمل…</div>';
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:$('agent').value+'\nالمهمة: '+q,type:'script'})});
+const d=await r.json();const a=d.text||'تعذر';$('out').innerHTML=`<div class="card">${a}</div>`;
+const arr=load();arr.unshift({agent:$('agent').selectedOptions[0].text,q,a,date:new Date().toLocaleString('ar')});localStorage.setItem('sanaa_agents',JSON.stringify(arr));render();
+}catch(e){$('out').innerHTML='<div class="card">تعذر الاتصال.</div>'}};</script></body></html>
