@@ -1,0 +1,11 @@
+# Copy to dataset.yaml; use only data you are licensed to use.
+path: /absolute/path/to/dataset
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: drone
+  1: bird
+  2: airplane
+  3: helicopter
+  4: other

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#07111F" android:fillViewport="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="14dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="SANAA AI • V8" android:textColor="#E2E8F0" android:textSize="22sp" android:textStyle="bold"/>
+    <TextView android:id="@+id/modelStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" android:text="MODEL: NOT INSTALLED • CAMERA DATA MODE"
+        android:textColor="#FBBF24" android:textSize="12sp"/>
+    <androidx.camera.view.PreviewView android:id="@+id/previewView"
+        android:layout_width="match_parent" android:layout_height="340dp"
+        android:layout_marginTop="12dp" app:implementationMode="compatible"/>
+    <TextView android:id="@+id/deviceProfile" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="8dp"
+        android:text="INFINIX GT 30 PRO • X6873 • 12 GB PHYSICAL RAM • capture on demand"
+        android:textColor="#7DD3FC" android:textSize="12sp"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:text="Camera and sample collection are active. Automatic drone detection is NOT installed in this build. Human labels are not verified ground truth."
+        android:textColor="#CBD5E1" android:textSize="13sp"/>
+    <Button android:id="@+id/captureButton" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="CAPTURE SAMPLE"/>
+    <TextView android:id="@+id/pendingLabel" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="6dp"
+        android:text="No sample awaiting a label" android:textColor="#E2E8F0"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <Button android:id="@+id/droneButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="DRONE"/>
+        <Button android:id="@+id/birdButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="BIRD"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <Button android:id="@+id/aircraftButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="AIRCRAFT"/>
+        <Button android:id="@+id/otherButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="OTHER"/>
+        <Button android:id="@+id/uncertainButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="UNSURE"/>
+    </LinearLayout>
+    <Button android:id="@+id/exportButton" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="EXPORT COMPLETE DATASET ZIP"/>
+    <TextView android:id="@+id/sampleCount" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="5dp"
+        android:text="Labeled samples: 0" android:textColor="#94A3B8" android:textSize="12sp"/>
+</LinearLayout>
+</ScrollView>
